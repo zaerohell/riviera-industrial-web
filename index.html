@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rectificación industrial, manufactura de piezas y mantenimiento de maquinaria para hoteles y empresas en la Riviera Maya. Tiempo de respuesta garantizado en 48h.">
+<meta property="og:title" content="Riviera Industrial — Manufactura & Rectificación">
+<meta property="og:description" content="Cuando tu maquinaria falla, cada hora cuenta. Fabricamos, rectificamos y reparamos piezas industriales en Playa del Carmen.">
+<title>Riviera Industrial — Manufactura & Rectificación · Playa del Carmen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & tokens ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:       #070B17;
+  --bg2:      #0D1220;
+  --bg3:      #111827;
+  --orange:   #FF6B00;
+  --orange2:  #FF8C3A;
+  --blue:     #3B82F6;
+  --blue2:    #60A5FA;
+  --steel:    #94A3B8;
+  --text:     #E2E8F0;
+  --text2:    #94A3B8;
+  --border:   rgba(255,255,255,0.07);
+  --glow:     0 0 40px rgba(255,107,0,0.15);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 4rem); height: 64px;
+  background: rgba(7,11,23,0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--orange); display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.nav-logo-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); }
+.nav-logo-sub { font-size: 0.65rem; color: var(--steel); font-weight: 400; display: block; line-height: 1; }
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a { font-size: 0.875rem; color: var(--text2); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  padding: 8px 20px; border-radius: 8px;
+  background: var(--orange); color: white;
+  font-size: 0.875rem; font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+.nav-cta:hover { background: var(--orange2); transform: translateY(-1px); }
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 100px clamp(1.5rem, 5vw, 4rem) 80px;
+  position: relative; overflow: hidden; text-align: center;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,107,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,0,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-glow {
+  position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(255,107,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 100px;
+  border: 1px solid rgba(255,107,0,0.3); background: rgba(255,107,0,0.08);
+  font-size: 0.75rem; font-weight: 600; color: var(--orange2);
+  margin-bottom: 2rem; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700; line-height: 1.05;
+  color: var(--text); max-width: 820px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero h1 span { color: var(--steel); font-weight: 300; }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem); color: var(--steel);
+  max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.btn-primary {
+  padding: 14px 28px; border-radius: 10px;
+  background: var(--orange); color: white;
+  font-size: 1rem; font-weight: 600;
+  transition: all 0.2s; border: none; cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,107,0,0.3);
+}
+.btn-primary:hover { background: var(--orange2); transform: translateY(-2px); box-shadow: 0 0 30px rgba(255,107,0,0.5); }
+.btn-ghost {
+  padding: 14px 28px; border-radius: 10px;
+  background: transparent; color: var(--text);
+  font-size: 1rem; font-weight: 500;
+  border: 1px solid var(--border); transition: all 0.2s; cursor: pointer;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+.hero-stats {
+  display: flex; gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 4rem; padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap; justify-content: center;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700;
+  color: var(--orange); display: block; line-height: 1;
+}
+.stat-label { font-size: 0.75rem; color: var(--steel); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ── Section base ── */
+section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+.section-max { max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 100px;
+  background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2);
+  font-size: 0.7rem; font-weight: 600; color: var(--blue2);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;
+}
+.section-tag.orange {
+  background: rgba(255,107,0,0.1); border-color: rgba(255,107,0,0.2); color: var(--orange2);
+}
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+  line-height: 1.15; color: var(--text); margin-bottom: 1rem;
+}
+h2 em { font-style: normal; color: var(--orange); }
+.section-sub { font-size: 1.1rem; color: var(--steel); max-width: 560px; line-height: 1.7; }
+
+/* ── Gear SVG animation ── */
+.gear-container {
+  position: relative; width: 280px; height: 280px; flex-shrink: 0;
+}
+@keyframes spin-cw  { from{transform:rotate(0deg)}   to{transform:rotate(360deg)} }
+@keyframes spin-ccw { from{transform:rotate(0deg)}   to{transform:rotate(-360deg)} }
+.gear-lg { animation: spin-cw  18s linear infinite; transform-origin: 100px 100px; }
+.gear-sm { animation: spin-ccw 9s  linear infinite; transform-origin: 180px 160px; }
+
+/* ── Problema ── */
+#problema { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.problema-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+@media (max-width: 768px) { .problema-grid { grid-template-columns: 1fr; } .gear-container { display: none; } }
+.pain-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.pain-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem 1.25rem; border-radius: 10px;
+  background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15);
+}
+.pain-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 2px; }
+.pain-text { font-size: 0.95rem; color: var(--text2); line-height: 1.6; }
+.pain-text strong { color: var(--text); }
+
+/* ── Solución / Servicios ── */
+.servicios-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  margin-top: 3rem;
+}
+.servicio-card {
+  padding: 2rem; border-radius: 14px;
+  background: var(--bg2); border: 1px solid var(--border);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.servicio-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.servicio-card:hover { border-color: rgba(255,107,0,0.25); transform: translateY(-3px); box-shadow: var(--glow); }
+.servicio-card:hover::before { opacity: 1; }
+.servicio-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.servicio-card h3 {
+  font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600;
+  color: var(--text); margin-bottom: 0.5rem;
+}
+.servicio-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.6; }
+.servicio-card .sla {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 1rem; padding: 4px 10px; border-radius: 100px;
+  background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.2);
+  font-size: 0.7rem; font-weight: 600; color: var(--orange2);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Proceso ── */
+#proceso { background: var(--bg2); }
+.proceso-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem; margin-top: 3rem; position: relative;
+}
+.proceso-step {
+  padding: 2rem; border-radius: 14px;
+  background: var(--bg3); border: 1px solid var(--border);
+  position: relative;
+}
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: var(--orange); font-weight: 500;
+  letter-spacing: 0.1em; margin-bottom: 1rem; display: block;
+}
+.proceso-step h3 {
+  font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600;
+  color: var(--text); margin-bottom: 0.5rem;
+}
+.proceso-step p { font-size: 0.875rem; color: var(--text2); line-height: 1.6; }
+
+/* ── Sectores ── */
+.sectores-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem; margin-top: 2.5rem;
+}
+.sector-card {
+  padding: 1.5rem 1rem; border-radius: 12px; text-align: center;
+  background: var(--bg2); border: 1px solid var(--border);
+  transition: border-color 0.2s, background 0.2s;
+}
+.sector-card:hover { border-color: rgba(255,107,0,0.2); background: rgba(255,107,0,0.03); }
+.sector-card .icon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+.sector-card p { font-size: 0.8rem; color: var(--text2); font-weight: 500; }
+
+/* ── Comparativa ── */
+#comparativa { background: var(--bg2); }
+.compare-table {
+  width: 100%; border-collapse: collapse; margin-top: 2.5rem;
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+}
+.compare-table th {
+  padding: 1rem 1.5rem; text-align: left;
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600;
+}
+.compare-table th:first-child { background: var(--bg3); color: var(--steel); }
+.compare-table th:nth-child(2) { background: rgba(100,116,139,0.15); color: var(--steel); text-align: center; }
+.compare-table th:last-child { background: rgba(255,107,0,0.12); color: var(--orange2); text-align: center; }
+.compare-table td {
+  padding: 0.875rem 1.5rem; border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+.compare-table td:first-child { color: var(--text2); background: rgba(255,255,255,0.01); }
+.compare-table td:nth-child(2) { text-align: center; color: var(--steel); background: rgba(100,116,139,0.05); }
+.compare-table td:last-child { text-align: center; background: rgba(255,107,0,0.03); }
+.check { color: #22c55e; font-weight: 700; }
+.cross { color: #64748b; }
+.compare-table tr:hover td { background: rgba(255,107,0,0.04) !important; }
+@media (max-width: 600px) { .compare-table { font-size: 0.8rem; } .compare-table td, .compare-table th { padding: 0.75rem 0.75rem; } }
+
+/* ── SLA counter ── */
+.sla-hero {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(2rem, 5vw, 5rem); flex-wrap: wrap;
+  margin-top: 3rem;
+}
+.sla-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(4rem, 10vw, 8rem); font-weight: 700;
+  color: var(--orange); line-height: 1;
+  text-shadow: 0 0 60px rgba(255,107,0,0.4);
+}
+.sla-label { font-size: clamp(1rem, 2.5vw, 1.5rem); color: var(--steel); margin-top: 0.5rem; }
+.sla-items { display: flex; flex-direction: column; gap: 1rem; max-width: 340px; }
+.sla-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem; border-radius: 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+}
+.sla-item-icon { font-size: 1.25rem; flex-shrink: 0; }
+.sla-item-text { font-size: 0.9rem; color: var(--text2); line-height: 1.5; }
+.sla-item-text strong { color: var(--text); display: block; }
+
+/* ── CTA ── */
+#contacto {
+  background: linear-gradient(135deg, var(--bg2) 0%, rgba(255,107,0,0.05) 100%);
+  border-top: 1px solid var(--border); text-align: center;
+}
+#contacto h2 { max-width: 600px; margin: 0 auto 1rem; }
+#contacto p { color: var(--steel); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 10px;
+  background: #25D366; color: white;
+  font-size: 1rem; font-weight: 600; transition: all 0.2s;
+}
+.cta-wa:hover { background: #22bf5b; transform: translateY(-2px); }
+.cta-mail {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 10px;
+  background: transparent; color: var(--text);
+  font-size: 1rem; font-weight: 500;
+  border: 1px solid var(--border); transition: all 0.2s;
+}
+.cta-mail:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+/* ── Footer ── */
+footer {
+  padding: 2rem clamp(1.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.8rem; color: var(--text2); transition: color 0.2s; }
+.footer-links a:hover { color: var(--text); }
+.footer-copy { font-size: 0.8rem; color: var(--steel); }
+
+/* ── Scroll reveal ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⚙️</div>
+    <div>
+      <span class="nav-logo-text">Riviera Industrial</span>
+      <span class="nav-logo-sub">Playa del Carmen · Q.Roo</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#sectores">Sectores</a>
+    <a href="#comparativa">Por qué nosotros</a>
+    <a href="#contacto" class="nav-cta">Cotizar ahora</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-tag">Playa del Carmen · Tiempo de respuesta garantizado</div>
+
+  <h1>Cuando tu maquinaria falla,<br><em>cada hora</em> <span>cuesta dinero.</span></h1>
+
+  <p class="hero-sub">
+    Fabricamos, rectificamos y reparamos piezas industriales en la Riviera Maya.
+    Sin importar qué falló ni a qué hora — respondemos en menos de 48 horas.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contacto" class="btn-primary">📞 Hablar con un especialista →</a>
+    <a href="#servicios" class="btn-ghost">Ver servicios</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">&lt;48h</span>
+      <span class="stat-label">Tiempo de respuesta</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">8+</span>
+      <span class="stat-label">Procesos industriales</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Trazabilidad de pieza</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">PDC</span>
+      <span class="stat-label">Base de operaciones</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── El problema ── -->
+<section id="problema">
+  <div class="section-max">
+    <div class="problema-grid">
+      <div>
+        <div class="section-tag orange">El problema</div>
+        <h2>Tiempo muerto es<br><em>ingreso perdido.</em></h2>
+        <p class="section-sub">
+          En la Riviera Maya, los proveedores industriales están en Cancún o en CDMX.
+          Cada día que esperas una pieza, tu operación sangra dinero.
+        </p>
+        <div class="pain-list">
+          <div class="pain-item">
+            <span class="pain-icon">⏳</span>
+            <div class="pain-text"><strong>Semanas de espera</strong> por piezas que vienen del interior de la república o del extranjero.</div>
+          </div>
+          <div class="pain-item">
+            <span class="pain-icon">🔧</span>
+            <div class="pain-text"><strong>Técnicos sin herramientas</strong> — el diagnóstico correcto requiere equipamiento especializado que no está en Playa.</div>
+          </div>
+          <div class="pain-item">
+            <span class="pain-icon">💸</span>
+            <div class="pain-text"><strong>Costos de tiempo muerto</strong> — un compresor de hotel detenido puede costar $15,000–$80,000 MXN por día.</div>
+          </div>
+          <div class="pain-item">
+            <span class="pain-icon">📍</span>
+            <div class="pain-text"><strong>Sin proveedor local confiable</strong> que conozca la maquinaria de la industria hotelera regional.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Gear SVG -->
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <div class="gear-container">
+          <svg viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" width="280" height="280">
+            <!-- Large gear -->
+            <g class="gear-lg">
+              <circle cx="100" cy="100" r="52" fill="none" stroke="#FF6B00" stroke-width="10" opacity="0.3"/>
+              <circle cx="100" cy="100" r="28" fill="#0D1220" stroke="#FF6B00" stroke-width="4" opacity="0.5"/>
+              <!-- Teeth large -->
+              <rect x="94" y="40" width="12" height="18" rx="3" fill="#FF6B00" opacity="0.6"/>
+              <rect x="94" y="142" width="12" height="18" rx="3" fill="#FF6B00" opacity="0.6"/>
+              <rect x="40" y="94" width="18" height="12" rx="3" fill="#FF6B00" opacity="0.6"/>
+              <rect x="142" y="94" width="18" height="12" rx="3" fill="#FF6B00" opacity="0.6"/>
+              <rect x="56" y="56" width="14" height="14" rx="3" fill="#FF6B00" opacity="0.4" transform="rotate(45 63 63)"/>
+              <rect x="126" y="56" width="14" height="14" rx="3" fill="#FF6B00" opacity="0.4" transform="rotate(45 133 63)"/>
+              <rect x="56" y="126" width="14" height="14" rx="3" fill="#FF6B00" opacity="0.4" transform="rotate(45 63 133)"/>
+              <rect x="126" y="126" width="14" height="14" rx="3" fill="#FF6B00" opacity="0.4" transform="rotate(45 133 133)"/>
+              <circle cx="100" cy="100" r="8" fill="#FF6B00" opacity="0.8"/>
+            </g>
+            <!-- Small gear -->
+            <g class="gear-sm">
+              <circle cx="180" cy="160" r="32" fill="none" stroke="#3B82F6" stroke-width="7" opacity="0.3"/>
+              <circle cx="180" cy="160" r="16" fill="#0D1220" stroke="#3B82F6" stroke-width="3" opacity="0.5"/>
+              <rect x="174" y="122" width="12" height="14" rx="2" fill="#3B82F6" opacity="0.6"/>
+              <rect x="174" y="184" width="12" height="14" rx="2" fill="#3B82F6" opacity="0.6"/>
+              <rect x="140" y="154" width="14" height="12" rx="2" fill="#3B82F6" opacity="0.6"/>
+              <rect x="202" y="154" width="14" height="12" rx="2" fill="#3B82F6" opacity="0.6"/>
+              <rect x="148" y="130" width="10" height="10" rx="2" fill="#3B82F6" opacity="0.4" transform="rotate(45 153 135)"/>
+              <rect x="200" y="130" width="10" height="10" rx="2" fill="#3B82F6" opacity="0.4" transform="rotate(45 205 135)"/>
+              <rect x="148" y="178" width="10" height="10" rx="2" fill="#3B82F6" opacity="0.4" transform="rotate(45 153 183)"/>
+              <rect x="200" y="178" width="10" height="10" rx="2" fill="#3B82F6" opacity="0.4" transform="rotate(45 205 183)"/>
+              <circle cx="180" cy="160" r="5" fill="#3B82F6" opacity="0.8"/>
+            </g>
+            <!-- Spark -->
+            <circle cx="148" cy="130" r="4" fill="#FF6B00" opacity="0.9">
+              <animate attributeName="opacity" values="0.9;0.2;0.9" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Servicios ── -->
+<section id="servicios">
+  <div class="section-max">
+    <div class="section-tag">Servicios</div>
+    <h2>Lo que <em>fabricamos</em> y reparamos.</h2>
+    <p class="section-sub">Ocho procesos industriales bajo un mismo techo en la Riviera Maya.</p>
+
+    <div class="servicios-grid">
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🔩</span>
+        <h3>Torno CNC & Convencional</h3>
+        <p>Rectificado de ejes, bujes, pines y componentes de rotación. Tolerancias de ±0.01mm. Acero, aluminio, bronce, nylon.</p>
+        <span class="sla">⚡ &lt;48h diagnóstico</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">⚙️</span>
+        <h3>Fresado & Maquinado</h3>
+        <p>Maquinado de superficies planas, chavetas, roscas y geometrías complejas. Piezas únicas y series cortas bajo plano o muestra.</p>
+        <span class="sla">⚡ Entrega express</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🔥</span>
+        <h3>Soldadura Industrial</h3>
+        <p>TIG, MIG, electrodo revestido y soldadura en acero inoxidable. Reparación estructural, relleno de piezas y fabricación de marcos.</p>
+        <span class="sla">⚡ Móvil disponible</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">📐</span>
+        <h3>Rectificado de Precisión</h3>
+        <p>Rectificado plano y cilíndrico. Superficies espejo en cigüeñales, cuerpos de bomba, sellos mecánicos y asientos de válvulas.</p>
+        <span class="sla">⚡ Ra hasta 0.8μm</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">✂️</span>
+        <h3>Corte Plasma & Laser</h3>
+        <p>Corte de lámina, placa y tubo. Geometrías personalizadas en acero negro, inoxidable y aluminio. Entrega en el mismo día.</p>
+        <span class="sla">⚡ Mismo día</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🏗️</span>
+        <h3>Fabricación de Estructuras</h3>
+        <p>Fabricación de soportes, bastidores, mesas industriales y estructuras metálicas a medida. Con recubrimiento anticorrosión.</p>
+        <span class="sla">⚡ Bajo plano o muestra</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🔍</span>
+        <h3>Diagnóstico de Campo</h3>
+        <p>Técnico especialista en tu instalación. Levantamiento dimensional, identificación de fallas y cotización en sitio sin costo extra.</p>
+        <span class="sla">⚡ Disponible 24/7</span>
+      </div>
+      <div class="servicio-card reveal">
+        <span class="servicio-icon">🛡️</span>
+        <h3>Mantenimiento Preventivo</h3>
+        <p>Programas de mantenimiento periódico para maquinaria crítica. Historial digital de cada intervención con trazabilidad completa.</p>
+        <span class="sla">⚡ Plan personalizado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SLA ── -->
+<section style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section-max" style="text-align:center;">
+    <div class="section-tag orange" style="margin:0 auto 1rem;">Garantía de respuesta</div>
+    <h2 style="text-align:center;">Una promesa <em>con número.</em></h2>
+
+    <div class="sla-hero">
+      <div>
+        <div class="sla-number">&lt;48h</div>
+        <div class="sla-label">de diagnóstico garantizado</div>
+      </div>
+      <div class="sla-items">
+        <div class="sla-item">
+          <span class="sla-item-icon">📞</span>
+          <div class="sla-item-text">
+            <strong>Contacto inmediato</strong>
+            Respuesta en menos de 2 horas ante falla crítica
+          </div>
+        </div>
+        <div class="sla-item">
+          <span class="sla-item-icon">🔍</span>
+          <div class="sla-item-text">
+            <strong>Diagnóstico en sitio &lt;48h</strong>
+            Técnico en tu instalación antes de las 48 horas
+          </div>
+        </div>
+        <div class="sla-item">
+          <span class="sla-item-icon">⚙️</span>
+          <div class="sla-item-text">
+            <strong>Cotización el mismo día</strong>
+            Sin esperar días para saber qué cuesta la reparación
+          </div>
+        </div>
+        <div class="sla-item">
+          <span class="sla-item-icon">✅</span>
+          <div class="sla-item-text">
+            <strong>Garantía de pieza fabricada</strong>
+            Cada trabajo entregado con garantía documentada
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Proceso ── -->
+<section id="proceso">
+  <div class="section-max">
+    <div class="section-tag">Proceso</div>
+    <h2>De la falla a la <em>solución.</em></h2>
+    <p class="section-sub">Sin burocracia, sin intermediarios, sin sorpresas en el precio final.</p>
+
+    <div class="proceso-steps">
+      <div class="proceso-step reveal">
+        <span class="step-num">PASO 01</span>
+        <h3>Contacto y diagnóstico</h3>
+        <p>Nos llamas o escribes. Mandas fotos o coordinas visita. En menos de 2 horas tienes respuesta de un especialista.</p>
+      </div>
+      <div class="proceso-step reveal">
+        <span class="step-num">PASO 02</span>
+        <h3>Levantamiento técnico</h3>
+        <p>Nuestro técnico va a tu instalación, documenta dimensiones, materiales y condición de operación. Sin costo extra.</p>
+      </div>
+      <div class="proceso-step reveal">
+        <span class="step-num">PASO 03</span>
+        <h3>Cotización transparente</h3>
+        <p>Recibes un presupuesto detallado: material, mano de obra, tiempo de entrega y garantía. Precio fijo, sin sorpresas.</p>
+      </div>
+      <div class="proceso-step reveal">
+        <span class="step-num">PASO 04</span>
+        <h3>Fabricación y entrega</h3>
+        <p>Fabricamos la pieza con trazabilidad completa. Entrega en tu instalación con prueba de funcionamiento incluida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Sectores ── -->
+<section id="sectores" style="background:var(--bg2);">
+  <div class="section-max">
+    <div class="section-tag">Sectores</div>
+    <h2>¿Quién <em>nos llama?</em></h2>
+    <p class="section-sub">Cualquier negocio con maquinaria crítica en la Riviera Maya.</p>
+
+    <div class="sectores-grid">
+      <div class="sector-card reveal"><span class="icon">🏨</span><p>Hoteles & Resorts</p></div>
+      <div class="sector-card reveal"><span class="icon">❄️</span><p>Refrigeración & HVAC</p></div>
+      <div class="sector-card reveal"><span class="icon">🍽️</span><p>Restaurantes industriales</p></div>
+      <div class="sector-card reveal"><span class="icon">🏗️</span><p>Construcción</p></div>
+      <div class="sector-card reveal"><span class="icon">⚡</span><p>Plantas eléctricas</p></div>
+      <div class="sector-card reveal"><span class="icon">🚢</span><p>Marinas & Náutica</p></div>
+      <div class="sector-card reveal"><span class="icon">🌊</span><p>Plantas de agua</p></div>
+      <div class="sector-card reveal"><span class="icon">🏭</span><p>Manufactura local</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Comparativa ── -->
+<section id="comparativa">
+  <div class="section-max">
+    <div class="section-tag orange">Por qué Riviera Industrial</div>
+    <h2>Local, rápido y <em>especializado.</em></h2>
+    <p class="section-sub">La diferencia entre un proveedor genérico y uno que conoce la Riviera Maya.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Capacidad</th>
+          <th>Proveedor genérico</th>
+          <th>Riviera Industrial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tiempo de diagnóstico</td><td class="cross">3–10 días hábiles</td><td class="check">✓ &lt;48 horas</td></tr>
+        <tr><td>Presencia local Riviera Maya</td><td class="cross">✗ Sin oficina</td><td class="check">✓ Playa del Carmen</td></tr>
+        <tr><td>Diagnóstico en sitio</td><td class="cross">Costo adicional</td><td class="check">✓ Incluido</td></tr>
+        <tr><td>Trazabilidad de pieza fabricada</td><td class="cross">Manual / inexistente</td><td class="check">✓ Digital completa</td></tr>
+        <tr><td>Disponibilidad 24/7</td><td class="cross">✗ Solo horario comercial</td><td class="check">✓ Fallas críticas</td></tr>
+        <tr><td>Cotización el mismo día</td><td class="cross">2–5 días</td><td class="check">✓ Mismo día</td></tr>
+        <tr><td>Conoce maquinaria hotelera regional</td><td class="cross">✗ Genérico</td><td class="check">✓ Especializado</td></tr>
+        <tr><td>Garantía documentada por pieza</td><td class="cross">Verbal / sin respaldo</td><td class="check">✓ Por escrito</td></tr>
+        <tr><td>Plan de mantenimiento preventivo</td><td class="cross">✗</td><td class="check">✓ Historial digital</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="contacto">
+  <div class="section-max">
+    <div class="section-tag orange" style="margin:0 auto 1.5rem; display:table;">Contáctanos hoy</div>
+    <h2>Tu maquinaria no puede<br><em>esperar más.</em></h2>
+    <p>Cuéntanos qué falló o qué necesitas fabricar. Respondemos en menos de 2 horas en días hábiles y atendemos emergencias 24/7.</p>
+
+    <div class="cta-actions">
+      <a href="https://wa.link/nm291n" target="_blank" class="cta-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp — respuesta inmediata
+      </a>
+      <a href="mailto:contacto@riviera-industrial.mx" class="cta-mail">
+        📧 Enviar correo
+      </a>
+    </div>
+
+    <p style="margin-top:2rem;font-size:0.8rem;color:var(--steel);">
+      📍 Playa del Carmen, Quintana Roo · Atendemos toda la Riviera Maya
+    </p>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⚙️</div>
+    <div>
+      <span class="nav-logo-text">Riviera Industrial</span>
+      <span class="nav-logo-sub">Manufactura & Rectificación</span>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="https://riviera-erp.vercel.app">Sistema ERP</a>
+    <a href="https://vibecodingmx.netlify.app">VibeCoding</a>
+    <a href="mailto:contacto@riviera-industrial.mx">Contacto</a>
+  </div>
+  <span class="footer-copy">© 2026 Riviera Industrial Solutions · Playa del Carmen, Q.Roo</span>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
